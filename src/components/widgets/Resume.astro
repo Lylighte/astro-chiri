@@ -69,7 +69,9 @@ const dateRange = (start: string, end: string) =>
       {certificates.map((item) => (
         <div class="resume-item">
           <div class="item-header">
-            <span class="item-title">{item.name}</span>
+            <span class="item-title">
+              {item.url ? <a href={item.url}>{item.name}</a> : item.name}
+            </span>
             <span class="item-date">{fmtDate(item.date)}</span>
           </div>
           {item.issuer && <div class="item-subtitle">{item.issuer}</div>}
