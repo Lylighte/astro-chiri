@@ -1,0 +1,206 @@
+---
+import '@/styles/global.css'
+import BaseHead from '@/components/layout/BaseHead.astro'
+import ThemeManager from '@/components/ui/ThemeManager.astro'
+import Footer from '@/components/layout/Footer.astro'
+
+interface Props {
+  title: string
+  description: string
+  page: 'home' | 'privacy'
+}
+const { title, description, page } = Astro.props
+---
+
+<html lang="zh-CN">
+  <head>
+    <ThemeManager />
+    <BaseHead title={title} description={description} />
+  </head>
+  <body id="top" class="lyerskin">
+    <header class="mast">
+      <a href="/" class="author">
+        Lylighte
+      </a>
+      <nav aria-label="LyerSkin 导航">
+        <a href="/lyerskin/" aria-current={page === 'home' ? 'page' : undefined}>
+          服务介绍
+        </a>
+        <a href="/lyerskin/privacy/" aria-current={page === 'privacy' ? 'page' : undefined}>
+          隐私声明
+        </a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <div class="end">
+      <div class="end-links">
+        <a href="/#contact">联系 Lylighte</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  .lyerskin {
+    --ink: #192b2c;
+    --muted: #536668;
+    --accent: #006d63;
+    --line: #dce6e4;
+    --wash: #f1f7f5;
+    --button: #08685f;
+    --button-text: #fff;
+    max-width: 63rem;
+    padding: 2.5rem 2rem 1.5rem;
+    color: var(--ink);
+    font-family: var(--sans), 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-synthesis: weight;
+    font-size: 1rem;
+    line-height: 1.85;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    text-autospace: normal;
+  }
+
+  .dark .lyerskin {
+    --ink: #e5efec;
+    --muted: #adbfbd;
+    --accent: #7ddac6;
+    --line: #374a46;
+    --wash: #23332f;
+    --button: #87decb;
+    --button-text: #112c28;
+  }
+
+  .lyerskin :where(h1, h2, p, ul, ol, dl, dd) {
+    margin: 0;
+  }
+  .lyerskin :where(h1, h2) {
+    line-height: 1.4;
+    font-weight: 650;
+  }
+  .lyerskin strong {
+    font-weight: 630;
+  }
+  .lyerskin a {
+    color: var(--accent);
+    text-underline-offset: 0.23em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+  }
+  .lyerskin a:hover {
+    text-decoration-color: currentColor;
+  }
+  .lyerskin a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .lyerskin .mast,
+  .lyerskin .end-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+  .lyerskin .mast {
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .lyerskin .mast nav {
+    display: flex;
+    gap: 1.6rem;
+  }
+  .lyerskin .mast a,
+  .lyerskin .end-links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .lyerskin .mast a:hover,
+  .lyerskin .end-links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .lyerskin .mast .author {
+    color: var(--ink);
+    font-weight: 620;
+    font-size: 1.08rem;
+    letter-spacing: -0.04em;
+  }
+  .lyerskin .mast [aria-current] {
+    color: var(--accent);
+    font-weight: 620;
+  }
+  .lyerskin .end {
+    margin-top: 4rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.2rem;
+  }
+  .lyerskin footer {
+    margin-top: 2rem;
+    color: var(--muted);
+    opacity: 1;
+  }
+  .lyerskin footer a {
+    color: var(--muted);
+  }
+  .lyerskin footer .footer-content {
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+  .lyerskin .kicker {
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  @media (max-width: 640px) {
+    .lyerskin {
+      padding: 1.35rem 1.25rem;
+      font-size: 0.97rem;
+    }
+    .lyerskin .mast nav {
+      gap: 1.1rem;
+    }
+    .lyerskin .end {
+      margin-top: 2.5rem;
+    }
+    .lyerskin footer {
+      font-size: 0.75rem;
+    }
+  }
+  @media print {
+    .lyerskin .mast,
+    .lyerskin .end {
+      display: none;
+    }
+    html:has(.lyerskin),
+    body.lyerskin {
+      background: white;
+      color: #111;
+      padding: 0;
+      display: block;
+    }
+    .lyerskin {
+      --accent: #154942;
+      --ink: #111;
+      --line: #ddd;
+      --muted: #444;
+      --wash: #eee;
+      font-size: 10pt;
+    }
+    .lyerskin main {
+      display: block;
+    }
+    .lyerskin h2 {
+      break-after: avoid;
+    }
+    .lyerskin li,
+    .lyerskin tr {
+      break-inside: avoid;
+    }
+  }
+</style>
