@@ -19,6 +19,8 @@ pnpm-debug.log*
 # Environment variables
 .env
 .env.production
+deploy.json
+__pycache__/
 
 # macOS-specific files
 .DS_Store

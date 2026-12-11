@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "tsx scripts/update-link-metadata.ts && astro dev",
     "build": "pnpm run typecheck && tsx scripts/update-link-metadata.ts && astro build",
+    "deploy": "pnpm run build && python scripts/deploy.py publish",
+    "rollback": "python scripts/deploy.py rollback",
     "typecheck": "pnpm run typecheck:ts && astro check",
     "typecheck:ts": "tsc --noEmit",
     "preview": "astro preview",
