@@ -1,283 +1,77 @@
 ---
-import LyerSkinLayout from '@/layouts/LyerSkinLayout.astro'
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import BackButton from '@/components/ui/BackButton.astro'
+import TableOfContents from '@/components/ui/TableOfContents.astro'
+import FormattedDate from '@/components/widgets/FormattedDate.astro'
+import { themeConfig } from '@/config'
 import { Content, frontmatter, getHeadings } from '@/data/lyerskin/privacy.md'
 
 const { title, effective, revisions } = frontmatter
-const headings = getHeadings().filter(({ depth }) => depth === 2)
-const dateLabel = (date: string) =>
-  new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format(new Date(date))
+const toc = getHeadings()
+  .filter(({ depth }) => depth === 2)
+  .map(({ slug, text, depth }, index) => ({ id: slug, text, level: depth, index }))
+toc.push({ id: 'changes', text: '修订记录', level: 2, index: toc.length })
 ---
 
-<LyerSkinLayout
-  page="privacy"
-  title={title}
+<IndexLayout
+  title={`${title} · ${themeConfig.site.title}`}
   description="了解 LyerSkin 认证站如何使用和保存账号、游戏角色及材质信息，以及如何解绑、撤销授权和注销账号。"
 >
-  <div class="document">
-    <header class="document-title">
-      <a class="kicker" href="/lyerskin/">
-        LyerSkin 认证站
-      </a>
-      <h1>隐私声明</h1>
+  <BackButton />
+  <div class="prose" lang="zh-CN">
+    {themeConfig.post.toc && <TableOfContents toc={toc} />}
+    <div class="title">
+      <h1>{title}</h1>
+      <div class="date">
+        生效日期 <FormattedDate date={new Date(effective)} context="post" />
+      </div>
+    </div>
+    <article class="content">
       <p>
-        生效日期 <time datetime={effective}>{dateLabel(effective)}</time> <a href="#changes">修订记录</a>
+        <a href="/lyerskin/">服务介绍</a> · <a href="#changes">修订记录</a>
       </p>
-    </header>
-    <nav aria-label="声明目录">
-      <p>目录</p>
-      <ol>
-        {headings.map(({ slug, text }) => (
+      <Content />
+      <h2 id="changes">修订记录</h2>
+      <ul>
+        {revisions.map(({ date, summary }: { date: string; summary: string }) => (
           <li>
-            <a href={`#${slug}`}>{text.replace(/^[一二三四五六七八九十]+、/, '')}</a>
+            <FormattedDate date={new Date(date)} /> · {summary}
           </li>
         ))}
-      </ol>
-    </nav>
-    <article aria-label={title}>
-      <Content />
-      <section class="changes" aria-labelledby="changes">
-        <h2 id="changes">修订记录</h2>
-        <ul>
-          {revisions.map(({ date, summary }: { date: string; summary: string }) => (
-            <li>
-              <time datetime={date}>{dateLabel(date)}</time>
-              <span>{summary}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      </ul>
     </article>
   </div>
-</LyerSkinLayout>
+</IndexLayout>
 
 <style>
-  .document {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 13rem;
-    column-gap: 3.4rem;
-    row-gap: 2rem;
-    align-items: start;
-    margin-top: 3rem;
+  /* Keep the theme's table styling, but leave room for long explanations. */
+  .content :global(th:first-child) {
+    width: 26%;
   }
-  .document-title {
-    grid-column: 1;
-  }
-  .document-title .kicker {
-    text-decoration: none;
-  }
-  h1 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    letter-spacing: -0.045em;
-    margin: 0.35rem 0 0.6rem;
-  }
-  .document-title p {
-    font-size: 0.88rem;
-    color: var(--muted);
-  }
-  .document-title time {
-    margin: 0 0.85rem 0 0.25rem;
-    font-variant-numeric: tabular-nums;
-  }
-  nav {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    position: sticky;
-    top: 2.5rem;
-    font-size: 0.875rem;
-  }
-  nav p {
-    color: var(--muted);
-    font-weight: 580;
-    margin: 0 0 0.65rem;
-  }
-  nav ol {
-    padding: 0;
-    list-style: none;
-    counter-reset: item;
-  }
-  nav li {
-    counter-increment: item;
-  }
-  nav a {
-    color: var(--muted);
-    display: flex;
-    gap: 0.6rem;
-    padding: 0.45rem 0;
-    text-decoration: none;
-    line-height: 1.5;
-  }
-  nav a::before {
-    content: counter(item, decimal-leading-zero);
-    font: 0.79rem/1.7 var(--mono);
-    color: var(--accent);
-  }
-  nav a:hover,
-  nav a:focus-visible {
-    color: var(--accent);
-    text-decoration: underline;
-  }
-  article {
-    grid-column: 1;
-    min-width: 0;
-  }
-  article :global(h2) {
-    border-top: 1px solid var(--line);
-    font-size: 1.28rem;
-    margin: 2.7rem 0 1rem;
-    padding-top: 1.85rem;
-    scroll-margin-top: 1rem;
-  }
-  article :global(h2:target) {
-    color: var(--accent);
-  }
-  article :global(p),
-  article :global(ul),
-  article :global(table) {
-    margin: 0 0 1rem;
-  }
-  article :global(ul) {
-    padding-left: 1.3rem;
-  }
-  article :global(li) {
-    margin: 0.45rem 0;
-  }
-  article :global(li::marker) {
-    color: var(--accent);
-  }
-  article :global(code) {
-    font-size: 0.91em;
-    font-family: var(--mono);
-    color: var(--accent);
-  }
-  article :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.94rem;
-    line-height: 1.77;
-  }
-  article :global(th),
-  article :global(td) {
-    text-align: left;
+  .content :global(td) {
     vertical-align: top;
-    padding: 0.9rem 0.8rem;
-    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
   }
-  article :global(th) {
-    background: var(--wash);
-    font-weight: 620;
-    color: var(--accent);
+  .title .date {
+    letter-spacing: normal;
   }
-  article :global(td:first-child) {
-    width: 25%;
-    font-weight: 590;
-  }
-  article :global(p:last-of-type) {
-    margin-bottom: 0;
-  }
-  .changes ul {
-    padding: 0;
-    list-style: none;
-    color: var(--muted);
-    font-size: 0.92rem;
-    margin-bottom: 0;
-  }
-  .changes li {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 1.4rem;
-  }
-  .changes time {
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-  }
-  @media (max-width: 890px) {
-    .document {
-      grid-template-columns: minmax(0, 1fr);
-      margin-top: 2rem;
-      gap: 1.6rem;
-    }
-    nav {
-      position: static;
-      grid-area: auto;
-      border-block: 1px solid var(--line);
-      padding: 1rem 0;
-    }
-    nav ol {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 1rem;
-    }
-    nav a {
-      padding: 0.35rem 0;
-    }
-    nav p {
-      margin-bottom: 0.25rem;
-    }
-  }
-  @media (max-width: 580px) {
-    nav ol {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    nav a {
-      padding: 0.32rem 0;
-    }
-    article :global(h2) {
-      font-size: 1.14rem;
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-    }
-    article :global(table),
-    article :global(tbody),
-    article :global(tr),
-    article :global(td) {
-      display: block;
-      width: 100%;
-    }
-    article :global(thead) {
+  @media (max-width: 540px) {
+    .content :global(thead) {
       position: absolute;
+      clip-path: inset(50%);
       width: 1px;
       height: 1px;
       overflow: hidden;
-      clip-path: inset(50%);
     }
-    article :global(tr) {
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    article :global(td),
-    article :global(td:first-child) {
-      padding: 0;
-      border: 0;
-      width: auto;
-    }
-    article :global(td:first-child) {
-      color: var(--accent);
-      margin-bottom: 0.22rem;
-    }
-    .changes li {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
-  }
-  @media print {
-    .document {
+    .content :global(tbody),
+    .content :global(tr),
+    .content :global(td) {
       display: block;
-      margin-top: 0;
     }
-    .document-title {
-      margin-bottom: 1.25rem;
-    }
-    nav,
-    .document-title p a {
-      display: none;
-    }
-    article :global(h2) {
-      padding-top: 1rem;
-      margin-top: 1.5rem;
-      font-size: 13pt;
-    }
-    article :global(table) {
-      font-size: 9.5pt;
+    .content :global(td:first-child) {
+      font-weight: var(--font-weight-bold);
+      background: var(--astro-code-background);
+      border-right: 0;
     }
   }
 </style>

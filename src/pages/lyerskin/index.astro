@@ -1,201 +1,45 @@
 ---
-import LyerSkinLayout from '@/layouts/LyerSkinLayout.astro'
-import Avatar from '@/components/lyerskin/Avatar.astro'
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import BackButton from '@/components/ui/BackButton.astro'
+import { themeConfig } from '@/config'
 ---
 
-<LyerSkinLayout
-  page="home"
-  title="LyerSkin 认证站 · Lylighte"
+<IndexLayout
+  title={`LyerSkin 认证站 · ${themeConfig.site.title}`}
   description="面向中国科大学生、教职工和校友的 Minecraft 认证与皮肤管理服务。查看注册条件、隐私声明和登录入口。"
 >
-  <section class="hero" aria-labelledby="service-name">
-    <div class="hero-copy">
-      <p class="kicker">Minecraft 认证与皮肤管理</p>
-      <h1 id="service-name">LyerSkin</h1>
-      <p>一个账号，多个角色。你可以为每个角色搭配皮肤和披风，登录支持本站认证的 Minecraft 服务器。</p>
-      <div class="actions">
-        <a class="enter" href="https://auth.lylighte.cc/login">
-          登录认证站 <span aria-hidden="true">↗</span>
-        </a>
-        <a href="/lyerskin/privacy/">阅读隐私声明</a>
-      </div>
-    </div>
-    <div class="art">
-      <Avatar />
-    </div>
-  </section>
-  <section class="signup" aria-labelledby="start">
-    <h2 id="start">首次注册</h2>
-    <div>
-      <p>请使用中国科学技术大学的学生、教职工或校友邮箱注册，并通过邮件验证。本站暂不向未满 14 周岁者提供服务。</p>
-      <dl>
-        <div>
-          <dt>学生</dt>
-          <dd>@mail.ustc.edu.cn</dd>
-        </div>
-        <div>
-          <dt>教职工</dt>
-          <dd>@ustc.edu.cn</dd>
-        </div>
-        <div>
-          <dt>校友</dt>
-          <dd>@ustc.edu</dd>
-        </div>
-      </dl>
-      <p class="next">
-        注册前请先阅读<a href="/lyerskin/privacy/">隐私声明</a>，了解角色和材质的公开范围。
-      </p>
-      <a class="register" href="https://auth.lylighte.cc/register">
-        前往注册 <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </section>
-  <section class="owner">
+  <BackButton />
+  <article lang="zh-CN" class="prose">
+    <h1>LyerSkin 认证站</h1>
+    <p>你可以用一个账号创建多个角色，为每个角色搭配皮肤和披风，并登录支持本站认证的 Minecraft 服务器。</p>
+    <p>
+      <a href="https://auth.lylighte.cc/login">登录认证站</a> · <a href="/lyerskin/privacy/">隐私声明</a>
+    </p>
+
+    <h2>首次注册</h2>
+    <p>请使用中国科学技术大学的以下邮箱自助注册，并通过邮件验证。本站暂不向未满 14 周岁者提供服务。</p>
+    <ul>
+      <li>
+        学生邮箱 <code>@mail.ustc.edu.cn</code>
+      </li>
+      <li>
+        教职工邮箱 <code>@ustc.edu.cn</code>
+      </li>
+      <li>
+        校友邮箱 <code>@ustc.edu</code>
+      </li>
+    </ul>
+    <p>
+      注册前请先阅读<a href="/lyerskin/privacy/">隐私声明</a>，了解角色和材质的公开范围。
+    </p>
+    <p>
+      <a href="https://auth.lylighte.cc/register">前往注册</a>
+    </p>
+
     <h2>服务提供者</h2>
     <p>
       本服务由 Lylighte 个人运营。遇到账号问题或需要移除图片时，请通过<a href="/#contact">个人主页的 Email 入口</a>
       联系我。
     </p>
-  </section>
-</LyerSkinLayout>
-
-<style>
-  .hero {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    align-items: center;
-    gap: 2rem;
-    padding: 3.5rem 0 4rem;
-  }
-  .hero-copy {
-    max-width: 29rem;
-  }
-  h1 {
-    font-weight: 680;
-    font-size: clamp(3.1rem, 7vw, 5rem);
-    line-height: 1.1;
-    margin: 0.45rem 0 1.15rem;
-    letter-spacing: -0.067em;
-  }
-  .hero-copy > p:not(.kicker) {
-    font-size: 1.08rem;
-    text-wrap: pretty;
-  }
-  .actions {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin-top: 1.8rem;
-    font-size: 0.95rem;
-    flex-wrap: wrap;
-  }
-  .actions .enter {
-    display: inline-flex;
-    gap: 1rem;
-    align-items: center;
-    color: var(--button-text);
-    background: var(--button);
-    padding: 0.64rem 1.15rem;
-    border-radius: 0.32rem;
-    text-decoration: none;
-    font-weight: 560;
-  }
-  .enter:hover {
-    filter: brightness(1.12);
-  }
-  .art {
-    color: var(--accent);
-    width: min(100%, 17rem);
-    justify-self: center;
-  }
-  .art :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .signup,
-  .owner {
-    border-top: 1px solid var(--line);
-    padding: 2.1rem 0;
-    display: grid;
-    grid-template-columns: 1fr 3fr;
-    gap: 1.5rem;
-  }
-  h2 {
-    font-size: 1.15rem;
-  }
-  dl {
-    margin: 1.25rem 0;
-    display: flex;
-    column-gap: 2.6rem;
-    row-gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-  dt,
-  .next {
-    font-size: 0.88rem;
-    color: var(--muted);
-  }
-  dd {
-    font-family: var(--mono);
-    font-size: 0.94rem;
-  }
-  .register {
-    display: inline-block;
-    font-weight: 600;
-    margin-top: 0.7rem;
-  }
-  .owner {
-    padding-bottom: 0;
-  }
-  @media (max-width: 700px) {
-    .hero {
-      grid-template-columns: 1fr;
-      position: relative;
-      padding: 3.1rem 0 2.4rem;
-      gap: 0;
-    }
-    .art {
-      position: absolute;
-      width: 6.3rem;
-      top: 1.4rem;
-      right: 0;
-    }
-    h1 {
-      font-size: clamp(2.5rem, 11vw, 3.4rem);
-      margin-bottom: 2rem;
-    }
-    .signup,
-    .owner {
-      grid-template-columns: 1fr;
-      gap: 0.8rem;
-      padding-top: 1.7rem;
-    }
-    .hero-copy {
-      max-width: none;
-    }
-    .hero-copy > p:not(.kicker) {
-      font-size: 1rem;
-    }
-    .actions {
-      gap: 1.1rem;
-      font-size: 0.9rem;
-      margin-top: 1.35rem;
-    }
-    dl {
-      display: grid;
-      gap: 0.3rem;
-    }
-    dl div {
-      display: grid;
-      grid-template-columns: 5em 1fr;
-      align-items: baseline;
-    }
-  }
-  @media (max-width: 360px) {
-    .art {
-      width: 4.8rem;
-      top: 2rem;
-    }
-  }
-</style>
+  </article>
+</IndexLayout>

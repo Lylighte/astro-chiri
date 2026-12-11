@@ -52,8 +52,8 @@ revisions:
 
 | 服务或接收方 | 在什么情况下会收到哪些信息 |
 | --- | --- |
-| [阿里云](https://www.aliyun.com/contact) | 本站使用阿里云服务器保存账号、角色和材质等数据。提供加速和安全防护时，阿里云会处理 IP、请求地址、请求头、传输内容和安全事件。 |
-| 阿里云邮件推送 | 注册、重置密码或更换邮箱时，阿里云会收到收件邮箱、验证码及邮件内容，用于发送邮件和反馈投递结果。 |
+| [阿里云](https://www.aliyun.com/contact) | 本站使用阿里云服务器保存账号、角色和材质等数据。访问经过阿里云加速和安全防护服务时，阿里云会处理 IP、请求地址、请求头、传输内容和安全事件，并生成[访问日志](https://help.aliyun.com/zh/edge-security-acceleration/esa/user-guide/offline-log/)。 |
+| 阿里云邮件推送 | 注册、重置密码或更换邮箱时，阿里云会收到收件邮箱、验证码及邮件内容，用于发送邮件，并记录[投递结果](https://help.aliyun.com/zh/direct-mail/user-guide/delivery-reports/)。 |
 | [LUG](https://lug.ustc.edu.cn/wiki/lug/contact/) 与中国科大 | 绑定或快捷登录时，LUG 会收到本站的应用标识和登录后返回本站的地址。你在中国科大完成身份验证后，LUG 将验证结果和用户标识传给本站。 |
 | [Microsoft、Xbox 与 Minecraft 服务](https://privacy.microsoft.com/zh-cn/privacystatement) | 绑定或验证时，本站与这些服务交换授权凭据、Microsoft 账号标识和 Xbox 用户标识，并按授权接收邮箱、验证状态、显示名称和头像地址。绑定或同步正版角色时，本站会获取并保存角色名、UUID、模型、皮肤与披风图片及地址，并记录同步时间。 |
 | [Mojang](https://privacy.microsoft.com/zh-cn/privacystatement)、[EDTP](https://edtp.skin/)、[mc.genshin.ac.cn](https://mc.genshin.ac.cn/)、[LittleSkin](https://littleskin.cn/) | **本站查不到角色或无法确认进服身份时，可能自动向这些外站查询。** 查询角色会发送角色名或 UUID。验证进服身份会发送角色名和本次连接的验证标识，原请求中包含的玩家 IP 也可能一并转发。 |
@@ -76,10 +76,8 @@ revisions:
 | 材质图片 | 删除材质或注销后，原图仍可能通过原地址访问。如需移除原图，请联系我。 |
 | 邮箱验证码 | 验证码有效期为 10 分钟，验证成功后立即失效。旧版系统中的部分邮箱地址和已失效验证码仍有留存。 |
 | 第三方应用授权 | 本站记录应用名称、授权范围、时间和状态，供你查看和撤销。撤销满 30 天后清理相应授权记录。 |
-| 访问与错误日志 | 访问日志通常保存约 190 天。访问日志和错误日志分别计算，只计入有记录的日子，因此错误日志可能保存更久。日志可能含有角色名和临时登录授权参数。 |
+| 本站的访问与错误日志 | 本站服务器上的访问日志通常保存约 190 天。访问日志和错误日志分别计算，只计入有记录的日子，因此错误日志可能保存更久。日志可能含有角色名和临时登录授权参数。 |
 | 运行日志 | 用于排查故障的记录目前没有固定的删除期限，可能长期保留。 |
-
-阿里云另行保存[边缘访问日志](https://help.aliyun.com/zh/edge-security-acceleration/esa/user-guide/offline-log/)和[邮件投递记录](https://help.aliyun.com/zh/direct-mail/user-guide/delivery-reports/)，保存期限可能与本站不同。
 
 **浏览器中的数据。** 本站用 Cookie 维持登录，在浏览器中保存主题和分页偏好，缓存头像和图片。你可以清除这些数据，之后可能需要重新登录。
 
