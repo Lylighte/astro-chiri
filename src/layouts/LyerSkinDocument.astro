@@ -1,0 +1,83 @@
+---
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import BackButton from '@/components/ui/BackButton.astro'
+import TableOfContents from '@/components/ui/TableOfContents.astro'
+import FormattedDate from '@/components/widgets/FormattedDate.astro'
+import { themeConfig } from '@/config'
+import type { MarkdownHeading } from 'astro'
+
+interface Props {
+  title: string
+  description: string
+  effective: string
+  revisions: { date: string; summary: string }[]
+  headings: MarkdownHeading[]
+  related: { href: string; label: string }
+}
+
+const { title, description, effective, revisions, headings, related } = Astro.props
+const toc = headings
+  .filter(({ depth }) => depth === 2 || depth === 3)
+  .map(({ slug, text, depth }, index) => ({ id: slug, text, level: depth, index }))
+toc.push({ id: 'changes', text: '修订记录', level: 2, index: toc.length })
+---
+
+<IndexLayout title={`${title} · ${themeConfig.site.title}`} description={description}>
+  <BackButton />
+  <div class="prose" lang="zh-CN">
+    {themeConfig.post.toc && <TableOfContents toc={toc} />}
+    <div class="title">
+      <h1>{title}</h1>
+      <div class="date">
+        生效日期 <FormattedDate date={new Date(effective)} context="post" />
+      </div>
+    </div>
+    <article class="content">
+      <p>
+        <a href="/lyerskin/">服务介绍</a> · <a href={related.href}>{related.label}</a> · <a href="#changes">修订记录</a>
+      </p>
+      <slot />
+      <h2 id="changes">修订记录</h2>
+      <ul>
+        {revisions.map(({ date, summary }) => (
+          <li>
+            <FormattedDate date={new Date(date)} /> · {summary}
+          </li>
+        ))}
+      </ul>
+    </article>
+  </div>
+</IndexLayout>
+
+<style>
+  /* Keep the theme's table styling, but leave room for long explanations. */
+  .content :global(th:first-child) {
+    width: 26%;
+  }
+  .content :global(td) {
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .title .date {
+    letter-spacing: normal;
+  }
+  @media (max-width: 540px) {
+    .content :global(thead) {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .content :global(tbody),
+    .content :global(tr),
+    .content :global(td) {
+      display: block;
+    }
+    .content :global(td:first-child) {
+      font-weight: var(--font-weight-bold);
+      background: var(--astro-code-background);
+      border-right: 0;
+    }
+  }
+</style>

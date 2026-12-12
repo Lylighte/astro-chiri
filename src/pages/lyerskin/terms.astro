@@ -1,0 +1,15 @@
+---
+import LyerSkinDocument from '@/layouts/LyerSkinDocument.astro'
+import { Content, frontmatter, getHeadings } from '@/data/lyerskin/terms.md'
+---
+
+<LyerSkinDocument
+  title={frontmatter.title}
+  description="了解 LyerSkin 认证站的账号与角色管理、材质分享、商业使用和第三方应用接入规则，以及举报和申诉方式。"
+  effective={frontmatter.effective}
+  revisions={frontmatter.revisions}
+  headings={getHeadings()}
+  related={{ href: '/lyerskin/privacy/', label: '隐私声明' }}
+>
+  <Content />
+</LyerSkinDocument>
